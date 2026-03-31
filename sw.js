@@ -6,7 +6,7 @@
 
 'use strict';
 
-const CACHE_NAME = 'puck-vision-v1';
+const CACHE_NAME = 'puck-vision-v2';
 
 // App shell: all local static assets
 const APP_SHELL = [
