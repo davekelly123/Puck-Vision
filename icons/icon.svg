@@ -1,18 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Background -->
-  <rect width="512" height="512" rx="96" fill="#0d0d0d"/>
+  <defs>
+    <radialGradient id="ballGrad" cx="38%" cy="32%" r="65%" fx="38%" fy="32%">
+      <stop offset="0%" stop-color="#fffdf5"/>
+      <stop offset="50%" stop-color="#f0e6cc"/>
+      <stop offset="100%" stop-color="#c8a870"/>
+    </radialGradient>
+    <radialGradient id="ballShade" cx="62%" cy="68%" r="55%">
+      <stop offset="0%" stop-color="#9b7040" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#9b7040" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="ballClip">
+      <circle cx="256" cy="256" r="190"/>
+    </clipPath>
+  </defs>
 
-  <!-- Hurling puck (sliotar) -->
-  <ellipse cx="256" cy="340" rx="160" ry="58" fill="#1a1a1a"/>
-  <ellipse cx="256" cy="326" rx="160" ry="58" fill="#222" stroke="#444" stroke-width="6"/>
+  <!-- App icon background -->
+  <rect width="512" height="512" rx="100" fill="#0d0d0d"/>
 
-  <!-- Puck body -->
-  <ellipse cx="256" cy="220" rx="160" ry="58" fill="#1e1e1e" stroke="#555" stroke-width="6"/>
+  <!-- Ball body -->
+  <circle cx="256" cy="256" r="190" fill="url(#ballGrad)"/>
+  <circle cx="256" cy="256" r="190" fill="url(#ballShade)"/>
+  <!-- Ball outline -->
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#b09060" stroke-width="5"/>
 
-  <!-- Stitching lines on sliotar top face -->
-  <path d="M176 208 Q192 196 256 196 Q320 196 336 208" stroke="#e8ff3c" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <path d="M196 228 Q220 218 256 218 Q292 218 316 228" stroke="#e8ff3c" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Seam lines + stitches clipped inside ball -->
+  <g clip-path="url(#ballClip)">
 
-  <!-- Play triangle (recording/watching symbol) -->
-  <polygon points="220,160 220,290 340,225" fill="#e8ff3c" opacity="0.9"/>
+    <!-- Left seam: S-curve from top-left to bottom-left of ball -->
+    <path d="M 210 66 C 130 130, 155 205, 198 256 C 241 307, 222 382, 158 448"
+          stroke="#6b3a1f" stroke-width="10" fill="none"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Right seam: mirror S-curve -->
+    <path d="M 302 66 C 382 130, 357 205, 314 256 C 271 307, 290 382, 354 448"
+          stroke="#6b3a1f" stroke-width="10" fill="none"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Stitch ticks on left seam (perpendicular short lines) -->
+    <line x1="195" y1="140" x2="173" y2="158" stroke="#6b3a1f" stroke-width="6" stroke-linecap="round"/>
+    <line x1="182" y1="184" x2="158" y2="196" stroke="#6b3a1f" stroke-width="6" stroke-linecap="round"/>
+    <line x1="191" y1="228" x2="169" y2="244" stroke="#6b3a1f" stroke-width="6" stroke-linecap="round"/>
+    <line x1="209" y1="270" x2="191" y2="288" stroke="#6b3a1f" stroke-width="6" stroke-linecap="round"/>
+    <line x1="215" y1="316" x2="202" y2="336" stroke="#6b3a1f" stroke-width="6" stroke-linecap="round"/>
+    <line x1="204" y1="360" x2="186" y2="375" stroke="#6b3a1f" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Stitch ticks on right seam (mirror) -->
+    <line x1="317" y1="140" x2="339" y2="158" stroke="#6b3a1f" stroke-width="6" stroke-linecap="round"/>
+    <line x1="330" y1="184" x2="354" y2="196" stroke="#6b3a1f" stroke-width="6" stroke-linecap="round"/>
+    <line x1="321" y1="228" x2="343" y2="244" stroke="#6b3a1f" stroke-width="6" stroke-linecap="round"/>
+    <line x1="303" y1="270" x2="321" y2="288" stroke="#6b3a1f" stroke-width="6" stroke-linecap="round"/>
+    <line x1="297" y1="316" x2="310" y2="336" stroke="#6b3a1f" stroke-width="6" stroke-linecap="round"/>
+    <line x1="308" y1="360" x2="326" y2="375" stroke="#6b3a1f" stroke-width="6" stroke-linecap="round"/>
+  </g>
 </svg>
