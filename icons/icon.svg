@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="#0d0d0d"/>
+
+  <!-- Hurling puck (sliotar) -->
+  <ellipse cx="256" cy="340" rx="160" ry="58" fill="#1a1a1a"/>
+  <ellipse cx="256" cy="326" rx="160" ry="58" fill="#222" stroke="#444" stroke-width="6"/>
+
+  <!-- Puck body -->
+  <ellipse cx="256" cy="220" rx="160" ry="58" fill="#1e1e1e" stroke="#555" stroke-width="6"/>
+
+  <!-- Stitching lines on sliotar top face -->
+  <path d="M176 208 Q192 196 256 196 Q320 196 336 208" stroke="#e8ff3c" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M196 228 Q220 218 256 218 Q292 218 316 228" stroke="#e8ff3c" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- Play triangle (recording/watching symbol) -->
+  <polygon points="220,160 220,290 340,225" fill="#e8ff3c" opacity="0.9"/>
+</svg>

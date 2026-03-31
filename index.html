@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Puck Vision">
+  <meta name="theme-color" content="#0d0d0d">
+  <title>Puck Vision</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       HOME SCREEN
+  ═══════════════════════════════════════════ -->
+  <div id="screen-home" class="screen active">
+    <div class="home-inner">
+      <div class="home-logo">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="32" cy="44" rx="22" ry="8" fill="#222"/>
+          <ellipse cx="32" cy="42" rx="22" ry="8" fill="#333"/>
+          <path d="M10 26 Q10 14 32 14 Q54 14 54 26 L54 42 Q54 50 32 50 Q10 50 10 42 Z" fill="#1a1a1a" stroke="#444" stroke-width="1.5"/>
+          <ellipse cx="32" cy="26" rx="22" ry="8" fill="#2a2a2a" stroke="#555" stroke-width="1.5"/>
+          <path d="M20 22 L28 30 M36 30 L44 22" stroke="#e8ff3c" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="32" cy="30" r="3" fill="#e8ff3c"/>
+        </svg>
+        <h1>Puck Vision</h1>
+        <p class="tagline">Tag your moments. Own your game.</p>
+      </div>
+
+      <div class="home-form">
+        <label for="url-input" class="url-label">Paste YouTube match URL</label>
+        <input
+          type="url"
+          id="url-input"
+          class="url-input"
+          placeholder="https://youtube.com/watch?v=..."
+          inputmode="url"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+        >
+        <button id="btn-start" class="btn-primary" disabled>Start Watching</button>
+      </div>
+
+      <div id="resume-section" class="resume-section" hidden>
+        <p class="resume-label">Previous session found</p>
+        <div id="resume-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PLAYER SCREEN
+  ═══════════════════════════════════════════ -->
+  <div id="screen-player" class="screen">
+    <div class="player-video-wrap">
+      <div id="yt-player"></div>
+      <!-- Transparent tap overlay sits above the iframe -->
+      <div id="tap-overlay" aria-hidden="true"></div>
+      <!-- Visual feedback flash -->
+      <div id="tap-flash" aria-hidden="true"></div>
+    </div>
+
+    <div class="player-bar">
+      <span id="player-timestamp" class="player-timestamp">0:00</span>
+      <span id="tag-count-badge" class="tag-count-badge" hidden>0 tags</span>
+      <button id="btn-finish" class="btn-finish">Finish &amp; Review</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TAG MENU (bottom sheet)
+  ═══════════════════════════════════════════ -->
+  <div id="tag-menu" class="tag-menu" aria-modal="true" role="dialog" aria-label="Tag this moment" hidden>
+    <div class="tag-menu-inner">
+      <div class="tag-menu-header">
+        <span class="tag-menu-time" id="tag-menu-time">0:00</span>
+        <span class="tag-menu-title">Tag this moment</span>
+      </div>
+
+      <div class="tag-cols">
+        <!-- BAD / NEGATIVE -->
+        <div class="tag-col tag-col--bad">
+          <div class="tag-col-heading">
+            <span class="tag-col-icon">✕</span>
+            Bad / Negative
+          </div>
+          <div class="tag-options">
+            <button class="tag-btn tag-btn--bad" data-type="negative" data-label="Mistake">Mistake</button>
+            <button class="tag-btn tag-btn--bad" data-type="negative" data-label="Poor Decision">Poor Decision</button>
+            <button class="tag-btn tag-btn--bad" data-type="negative" data-label="Lost Possession">Lost Possession</button>
+          </div>
+          <input
+            type="text"
+            class="tag-custom-input tag-custom-input--bad"
+            id="custom-negative"
+            placeholder="Custom label…"
+            maxlength="40"
+          >
+          <button class="tag-btn tag-btn--bad tag-btn--custom" data-type="negative" data-custom="true">Save Negative</button>
+        </div>
+
+        <!-- GOOD / POSITIVE -->
+        <div class="tag-col tag-col--good">
+          <div class="tag-col-heading">
+            <span class="tag-col-icon">✓</span>
+            Good / Positive
+          </div>
+          <div class="tag-options">
+            <button class="tag-btn tag-btn--good" data-type="positive" data-label="Score">Score</button>
+            <button class="tag-btn tag-btn--good" data-type="positive" data-label="Good Touch">Good Touch</button>
+            <button class="tag-btn tag-btn--good" data-type="positive" data-label="Won Possession">Won Possession</button>
+          </div>
+          <input
+            type="text"
+            class="tag-custom-input tag-custom-input--good"
+            id="custom-positive"
+            placeholder="Custom label…"
+            maxlength="40"
+          >
+          <button class="tag-btn tag-btn--good tag-btn--custom" data-type="positive" data-custom="true">Save Positive</button>
+        </div>
+      </div>
+
+      <button id="btn-cancel-tag" class="btn-cancel-tag">Cancel — resume video</button>
+    </div>
+  </div>
+  <div id="tag-menu-backdrop" class="tag-menu-backdrop" hidden></div>
+
+  <!-- ═══════════════════════════════════════════
+       REVIEW SCREEN
+  ═══════════════════════════════════════════ -->
+  <div id="screen-review" class="screen">
+    <div class="review-header">
+      <button id="btn-back-to-player" class="btn-back">← Back to Video</button>
+      <h2 class="review-title">Your Tags</h2>
+      <button id="btn-export" class="btn-export">Export</button>
+    </div>
+
+    <div class="review-stats" id="review-stats"></div>
+
+    <div id="review-list" class="review-list"></div>
+
+    <div id="review-empty" class="review-empty" hidden>
+      <p>No tags yet.</p>
+      <p class="review-empty-sub">Double-tap the video while watching to tag moments.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CLIP PLAYBACK BAR (overlaid on player during clip review)
+  ═══════════════════════════════════════════ -->
+  <div id="clip-bar" class="clip-bar" hidden>
+    <span id="clip-label" class="clip-label"></span>
+    <button id="btn-back-full" class="btn-back-full">Back to Full Video</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       EXPORT MODAL
+  ═══════════════════════════════════════════ -->
+  <div id="export-modal" class="export-modal" hidden aria-modal="true" role="dialog" aria-label="Export tags">
+    <div class="export-modal-inner">
+      <div class="export-modal-header">
+        <h3>Export Clip List</h3>
+        <button id="btn-close-export" class="btn-icon-close" aria-label="Close">✕</button>
+      </div>
+      <textarea id="export-text" class="export-textarea" readonly></textarea>
+      <div class="export-actions">
+        <button id="btn-copy-export" class="btn-primary">Copy to Clipboard</button>
+        <button id="btn-share-export" class="btn-secondary" hidden>Share</button>
+      </div>
+    </div>
+  </div>
+  <div id="export-backdrop" class="tag-menu-backdrop" hidden></div>
+
+  <!-- YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+</body>
+</html>
