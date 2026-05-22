@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.local
+data/golf.db
+data/golf.db-journal
+data/golf.db-shm
+data/golf.db-wal
+data/uploads/swings/*
+!data/uploads/swings/.gitkeep
+.DS_Store
+*.log
+.vite
+coverage
